@@ -32,6 +32,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
 log_level = "INFO"
+filterwarnings = ["error"]
 xfail_strict = true
 strict_config = true
 
