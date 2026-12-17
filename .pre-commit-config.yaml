@@ -1,17 +1,16 @@
-# Global configurations (Optional)
+# Global configuration
 default_stages: [pre-commit]
 exclude: '^dist/|^node_modules/'
 
-# Pre-commit.ci configuration (Optional)
+# pre-commit.ci configuration
 ci:
   autofix_prs: true
   autoupdate_schedule: monthly
   autoupdate_commit_msg: "chore(deps): update pre-commit hooks"
   autofix_commit_msg: "style: pre-commit fixes"
 
-# The core list of repositories and hooks to run
 repos:
-  # 1. Standard/general hooks
+  # General checks
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
@@ -20,26 +19,29 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
       - id: detect-private-key
+
+  # GitHub Actions security checks
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: "v1.31.1"
     hooks:
       - id: zizmor
-  # 2. Python linting and formatting (Ruff)
+
+  # Python linting and formatting
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.4.4
+    rev: v0.17.7
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix, --show-fixes]
       - id: ruff-format
 
-  # 3. Python type checking (Mypy)
+  # Python type checking
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.10.0
     hooks:
       - id: mypy
         additional_dependencies: []
 
-  # 4. Spelling checks
+  # Spelling checks
   - repo: https://github.com/codespell-project/codespell
     rev: v2.3.0
     hooks:
