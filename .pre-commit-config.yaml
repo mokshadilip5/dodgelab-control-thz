@@ -6,6 +6,8 @@ exclude: '^dist/|^node_modules/'
 ci:
   autofix_prs: true
   autoupdate_schedule: monthly
+  autoupdate_commit_msg: "chore(deps): update pre-commit hooks"
+  autofix_commit_msg: "style: pre-commit fixes"
 
 # The core list of repositories and hooks to run
 repos:
