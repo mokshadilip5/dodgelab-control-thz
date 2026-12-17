@@ -18,7 +18,10 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
       - id: detect-private-key
-
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: "v1.31.1"
+    hooks:
+      - id: zizmor
   # 2. Python linting and formatting (Ruff)
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.4.4
