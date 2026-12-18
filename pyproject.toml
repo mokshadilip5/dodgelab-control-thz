@@ -47,3 +47,10 @@ extend-select = ["B"]
 
 [tool.mypy]
 python_version = "3.12"
+strict = true
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "redundant-expr",
+    "truthy-bool",
+]
